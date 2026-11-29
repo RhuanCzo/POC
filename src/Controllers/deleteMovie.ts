@@ -1,12 +1,17 @@
-import type {Request, Response} from 'express'
+import type { Request, Response } from 'express'
+import { deleteMovie } from '../Services/allRepository.js'
 
-async function deleteMovie(req: Request, res: Response) {
-    const {id} = req.params
-    
+async function deleteMovieForId(req: Request<{ id: number }>, res: Response) {
+    const { id } = req.params
+    console.log(id)
+
     try {
-        //db.query(`DELETE * FROM movies WHERE id = $1`, [id])
-
-    } catch {
-
+        deleteMovie(id)
+        res.sendStatus(200)
+    } catch (err) {
+        console.log(err)
+        res.sendStatus(400)
     }
 }
+
+export default deleteMovieForId

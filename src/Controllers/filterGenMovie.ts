@@ -1,9 +1,15 @@
-import type {Request, Response} from "express"
+import type { Request, Response } from "express"
+import { filterMovieForGen } from "../Services/allRepository.js"
 
-async function filter(req: Request, res: Response) {
-    const genero = req.params
-    //movieForGen = db.query(`SELECT * FROM movies WHERE gen = $1;`, [genero])
-    //res.send()
+interface FilterQuery {
+    genero?: string
+}
+
+async function filter(req: Request <{}, {}, {}, FilterQuery>, res: Response) {
+    const { genero } = req.query
+    console.log(typeof genero)
+    const filtredMovie = await filterMovieForGen(genero)
+    res.send(filtredMovie)
 }
 
 export default filter

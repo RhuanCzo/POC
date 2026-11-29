@@ -1,14 +1,16 @@
 import type {Request, Response} from "express"
+import { editMoviesById } from "../Services/allRepository.js"
 
 //UPDATE
 type Id = {
-    id: string
+    id: number
 }
-async function editMovie(req: Request, res: Response) {
+async function editMovie(req: Request<{id: number}>, res: Response) {
     const { id } = req.params as Id
-    //const searchMovie = db.query(`UPADATE movies SET status = "assistido", description = "sla" WHERE id = $1`, [id])
-
+    
     try {
+        await editMoviesById(id)
+        res.sendStatus(200)
 
     } catch (err) {
         console.log(err)
