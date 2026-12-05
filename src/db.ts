@@ -1,11 +1,14 @@
-import pkg from "pg"
+import "dotenv/config"
+import { PrismaPg } from "@prisma/adapter-pg"
+import { PrismaClient } from "./generated/prisma/client.js"
 
-const { Pool } = pkg
+const connectionString = process.env["DATABASE_URL"]
 
-const configDatabase = {
-    connectionString: "postgres://postgres:postgres@localhost:5432/POC-1"
+if (!connectionString) {
+    throw new Error("DATABASE_URL is not set")
 }
 
-const db = new Pool(configDatabase)
+const adapter = new PrismaPg({ connectionString })
+const prisma = new PrismaClient({ adapter })
 
-export default db
+export default prisma

@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model movies {
+  id           Int            @id @default(autoincrement())
+  name         String         @db.VarChar(20)
+  platform     String         @db.VarChar(15)
+  gen          String         @db.VarChar(15)
+  whatched     Boolean        @default(false)
+  descriptions descriptions[]
+  user_movie   user_movie[]
+}
+
+model descriptions {
+  id          Int    @id @default(autoincrement())
+  user_id     Int
+  movie_id    Int
+  description String
+  movies      movies @relation(fields: [movie_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users       users  @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model user_movie {
+  id       Int    @id @default(autoincrement())
+  user_id  Int
+  movie_id Int
+  movies   movies @relation(fields: [movie_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users    users  @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model users {
+  id           Int            @id @default(autoincrement())
+  name         String
+  email        String         @unique
+  descriptions descriptions[]
+  user_movie   user_movie[]
+}
