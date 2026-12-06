@@ -1,9 +1,9 @@
 import { Router } from "express"
-import addMovie from "../Controllers/addMovie.js"
-import searchMovies from "../Controllers/searchMovies.js"
-import editMovie from "../Controllers/editMovie.js"
-import deleteMovieForId from "../Controllers/deleteMovie.js"
-import filter from "../Controllers/filterGenMovie.js"
+import addMovie from "../Controllers/MoviesControllers/addMovie.js"
+import searchMovies from "../Controllers/MoviesControllers/searchMovies.js"
+import editMovie from "../Controllers/MoviesControllers/editMovie.js"
+import deleteMovieForId from "../Controllers/MoviesControllers/deleteMovie.js"
+import filter from "../Controllers/MoviesControllers/filterGenMovie.js"
 
 const router = Router()
 

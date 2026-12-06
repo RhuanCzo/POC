@@ -1,9 +1,9 @@
 import type { Request, Response } from "express"
-import { SelectMovies } from "../Services/allRepository.js"
+import { selectMovies } from "../../Repository//movieRepository.js"
 
 //READ
 async function searchMovies(req: Request, res: Response) {
-    const movies = await SelectMovies()
+    const movies = await selectMovies()
     res.send(movies)
 }
 

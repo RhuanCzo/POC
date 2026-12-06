@@ -1,18 +1,19 @@
 import type {Request, Response} from "express"
-import { InsertMovie } from "../Services/allRepository.js"
+import { InsertMovie } from "../../Repository//movieRepository.js"
 //CREATE
 type Movie = {
-    name: string,
+    title: string,
     platform: string,
-    genero: string,
+    sinopsis: string,
+    genre: number,
     status: boolean
 }
 
 async function addMovie(req: Request, res: Response) {
-    const { name, platform, genero, status } = req.body as Movie
+    const { title, platform, sinopsis, genre, status } = req.body as Movie
 
     try {
-        InsertMovie(name, platform, genero, status)
+        InsertMovie(title, platform, sinopsis, genre, status)
         res.sendStatus(200)    
     } catch (err) {
         console.log(err)

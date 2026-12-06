@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express'
-import { deleteMovie } from '../Services/allRepository.js'
+import { deleteMovie } from '../../Repository/movieRepository.js'
 
 async function deleteMovieForId(req: Request<{ id: number }>, res: Response) {
     const { id } = req.params

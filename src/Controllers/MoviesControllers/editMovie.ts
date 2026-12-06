@@ -1,5 +1,5 @@
 import type {Request, Response} from "express"
-import { editMoviesById } from "../Services/allRepository.js"
+import { editMoviesById } from "../../Repository/movieRepository.js"
 
 //UPDATE
 type Id = {
