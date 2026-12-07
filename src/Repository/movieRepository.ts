@@ -8,7 +8,7 @@ export async function InsertMovie(title: string, platform: string, sinopsis: str
 }
 export async function deleteMovie(id: number) {
     //await db.query(`DELETE FROM movies WHERE id = $1`, [id])
-    await prisma.movies.delete({ where: { id } })
+    await prisma.movies.delete({ where: { id: id } })
 
 }
 export async function selectMovies() {
@@ -16,17 +16,20 @@ export async function selectMovies() {
     const movies = await prisma.movies.findMany()
     return movies
 }
-export async function filterMovieForGen(genre?: number | undefined) {
+export async function filterMovieForGen(genre?: string | undefined) {
     // const movieForGen = await db.query(
     //     `SELECT * FROM movies WHERE gen = $1;`,
     //     [genero]
-    const movieForGen = await prisma.movies.findMany({ where: { genre } })
+    const searchGenre = await prisma.genres.findFirst({ where: { name: genre } })
+    const genre_id = searchGenre?.id
+    console.log(genre_id)
+    const movieForGen = await prisma.movies.findMany({ where: { genre: genre_id } })
     return movieForGen
 }
-export async function editMoviesById(id: number) {
+export async function editMoviesById(id: number, title: string, platform: string, sinopsis: string, genre: number, status: boolean) {
     //const searchMovie = await db.query(`UPDATE movies SET whatched = true WHERE id = $1`, [id])
     await prisma.movies.update({
         where: { id },
-        data: { whatched: true }
+        data: { title, platform, sinopsis, genre, status }
     })
 }

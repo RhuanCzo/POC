@@ -2,11 +2,11 @@ import type { Request, Response } from 'express'
 import { deleteMovie } from '../../Repository/movieRepository.js'
 
 async function deleteMovieForId(req: Request<{ id: number }>, res: Response) {
-    const { id } = req.params
+    const id = Number(req.params.id)
     console.log(id)
 
     try {
-        deleteMovie(id)
+        await deleteMovie(id)
         res.sendStatus(200)
     } catch (err) {
         console.log(err)
